@@ -1,6 +1,6 @@
-﻿using Board;
+﻿using XadrezConsole.Board;
 
-namespace xadrez_console
+namespace XadrezConsole
 {
     class Tela
     {

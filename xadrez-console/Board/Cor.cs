@@ -1,4 +1,4 @@
-﻿namespace Board
+﻿namespace XadrezConsole.Board
 {
     enum Cor
     {

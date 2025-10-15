@@ -4,25 +4,25 @@ namespace XadrezConsole.Board
 {
     class Tabuleiro
     {
+        private Peca[,] _pecas;
         public int Linhas { get; set; }
         public int Colunas { get; set; }
-        private Peca[,] Pecas;
-
+        
         public Tabuleiro(int linhas, int colunas)
         {
             Linhas = linhas;
             Colunas = colunas;
-            Pecas = new Peca[linhas, colunas];
+            _pecas = new Peca[linhas, colunas];
         }
 
         public Peca Peca(int linha, int coluna)
         {
-            return Pecas[linha, coluna];
+            return _pecas[linha, coluna];
         }
 
         public Peca Peca(Posicao pos)
         {
-            return Pecas[pos.Linha, pos.Coluna];
+            return _pecas[pos.Linha, pos.Coluna];
         }
 
         public bool ExistePeca(Posicao pos)
@@ -37,7 +37,19 @@ namespace XadrezConsole.Board
             {
                 throw new TabuleiroException("Já existe uma peça nessa posição!");
             }
-            Pecas[pos.Linha, pos.Coluna] = p;
+            _pecas[pos.Linha, pos.Coluna] = p;
+        }
+
+        public Peca RetirarPeca(Posicao pos)
+        {
+            if (Peca(pos) == null)
+            {
+                return null;
+            }
+            Peca aux = Peca(pos);
+            aux.Posicao = null;
+            _pecas[pos.Linha, pos.Coluna] = null;
+            return aux;
         }
 
         public bool PosicaoValida(Posicao pos)

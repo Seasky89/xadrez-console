@@ -38,6 +38,7 @@ namespace XadrezConsole.Board
                 throw new TabuleiroException("Já existe uma peça nessa posição!");
             }
             _pecas[pos.Linha, pos.Coluna] = p;
+            p.Posicao = pos;
         }
 
         public Peca RetirarPeca(Posicao pos)

@@ -1,5 +1,4 @@
-﻿using Microsoft.Win32.SafeHandles;
-using XadrezConsole.Board;
+﻿using XadrezConsole.Board;
 using XadrezConsole.Board.Exceptions;
 using XadrezConsole.Chess;
 
@@ -21,13 +20,18 @@ namespace XadrezConsole
                     Console.WriteLine();
                     Console.Write("Origem: ");
                     Posicao origem = Tela.LerPosicaoXadrez().ToPosicao();
+                    
+                    bool[,] posicoesPossiveis = partida.Tabuleiro.Peca(origem).MovimentosPossiveis();
+                    
+                    Console.Clear();
+                    Tela.ImprimirTabuleiro(partida.Tabuleiro, posicoesPossiveis);
+
+                    Console.WriteLine();
                     Console.Write("Destino: ");
                     Posicao destino = Tela.LerPosicaoXadrez().ToPosicao();
 
                     partida.ExecutaMovimento(origem, destino);
                 }
-
-                
             }
             catch (TabuleiroException e)
             {

@@ -2,13 +2,8 @@
 
 namespace XadrezConsole.Chess
 {
-    class Torre : Peca
+    class Torre(Tabuleiro tabuleiro, Cor cor) : Peca(tabuleiro, cor)
     {
-
-        public Torre(Tabuleiro tabuleiro, Cor cor) : base(tabuleiro, cor)
-        {
-        }
-
         private bool PodeMover(Posicao pos)
         {
             Peca p = Tabuleiro.Peca(pos);

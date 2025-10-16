@@ -2,16 +2,10 @@
 
 namespace XadrezConsole.Chess
 {
-    class PosicaoXadrez
+    internal class PosicaoXadrez(char coluna, int linha)
     {
-        public char Coluna { get; set; }
-        public int Linha { get; set; }
-
-        public PosicaoXadrez(char coluna, int linha)
-        {
-            Coluna = coluna;
-            Linha = linha;
-        }
+        public char Coluna { get; set; } = coluna;
+        public int Linha { get; set; } = linha;
 
         public Posicao ToPosicao()
         {

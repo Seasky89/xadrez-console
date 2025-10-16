@@ -2,7 +2,7 @@
 
 namespace XadrezConsole.Chess
 {
-    class Torre(Tabuleiro tabuleiro, Cor cor) : Peca(tabuleiro, cor)
+    internal class Torre(Tabuleiro tabuleiro, Cor cor) : Peca(tabuleiro, cor)
     {
         private bool PodeMover(Posicao pos)
         {
@@ -13,7 +13,7 @@ namespace XadrezConsole.Chess
         public override bool[,] MovimentosPossiveis()
         {
             bool[,] mat = new bool[Tabuleiro.Linhas, Tabuleiro.Colunas];
-            Posicao pos = new Posicao(0, 0);
+            Posicao pos = new(0, 0);
 
             // N
             pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna);
@@ -24,7 +24,7 @@ namespace XadrezConsole.Chess
                 {
                     break;
                 }
-                pos.Linha = pos.Linha - 1;
+                pos.Linha--;
             }
             // S
             pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
@@ -35,7 +35,7 @@ namespace XadrezConsole.Chess
                 {
                     break;
                 }
-                pos.Linha = pos.Linha + 1;
+                pos.Linha++;
             }
             // E
             pos.DefinirValores(Posicao.Linha, Posicao.Coluna + 1);
@@ -46,7 +46,7 @@ namespace XadrezConsole.Chess
                 {
                     break;
                 }
-                pos.Coluna = pos.Coluna + 1;
+                pos.Coluna++;
             }
             // W
             pos.DefinirValores(Posicao.Linha, Posicao.Coluna - 1);
@@ -57,7 +57,7 @@ namespace XadrezConsole.Chess
                 {
                     break;
                 }
-                pos.Coluna = pos.Coluna - 1;
+                pos.Coluna--;
             }
 
             return mat;

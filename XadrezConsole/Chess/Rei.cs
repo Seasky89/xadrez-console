@@ -1,11 +1,10 @@
-﻿using System.Runtime.ConstrainedExecution;
-using XadrezConsole.Board;
+﻿using XadrezConsole.Board;
 
 namespace XadrezConsole.Chess
 {
-    class Rei(Tabuleiro tabuleiro, Cor cor, PartidaDeXadrez partida) : Peca(tabuleiro, cor)
+    internal class Rei(Tabuleiro tabuleiro, Cor cor, PartidaDeXadrez partida) : Peca(tabuleiro, cor)
     {
-        private PartidaDeXadrez _partida = partida;
+        private readonly PartidaDeXadrez _partida = partida;
 
         private bool PodeMover(Posicao pos)
         {
@@ -22,7 +21,7 @@ namespace XadrezConsole.Chess
         public override bool[,] MovimentosPossiveis()
         {
             bool[,] mat = new bool[Tabuleiro.Linhas, Tabuleiro.Colunas];
-            Posicao pos = new Posicao(0, 0);
+            Posicao pos = new(0, 0);
             
             // N
             pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna);
@@ -77,23 +76,23 @@ namespace XadrezConsole.Chess
             if (QteMovimentos == 0 && !_partida.Xeque)
             {
                 // #JogadaEspecial roque pequeno
-                Posicao posT1 = new Posicao(Posicao.Linha, Posicao.Coluna + 3);
+                Posicao posT1 = new(Posicao.Linha, Posicao.Coluna + 3);
                 if (TesteTorreParaRoque(posT1))
                 {
-                    Posicao p1 = new Posicao(Posicao.Linha, Posicao.Coluna + 1);
-                    Posicao p2 = new Posicao(Posicao.Linha, Posicao.Coluna + 2);
+                    Posicao p1 = new(Posicao.Linha, Posicao.Coluna + 1);
+                    Posicao p2 = new(Posicao.Linha, Posicao.Coluna + 2);
                     if (Tabuleiro.Peca(p1) == null && Tabuleiro.Peca(p2) == null)
                     {
                         mat[Posicao.Linha, Posicao.Coluna + 2] = true;
                     }
                 }
                 // #JogadaEspecial roque grande
-                Posicao posT2 = new Posicao(Posicao.Linha, Posicao.Coluna - 4);
+                Posicao posT2 = new(Posicao.Linha, Posicao.Coluna - 4);
                 if (TesteTorreParaRoque(posT2))
                 {
-                    Posicao p1 = new Posicao(Posicao.Linha, Posicao.Coluna - 1);
-                    Posicao p2 = new Posicao(Posicao.Linha, Posicao.Coluna - 2);
-                    Posicao p3 = new Posicao(Posicao.Linha, Posicao.Coluna - 3);
+                    Posicao p1 = new(Posicao.Linha, Posicao.Coluna - 1);
+                    Posicao p2 = new(Posicao.Linha, Posicao.Coluna - 2);
+                    Posicao p3 = new(Posicao.Linha, Posicao.Coluna - 3);
                     if (Tabuleiro.Peca(p1) == null && Tabuleiro.Peca(p2) == null && Tabuleiro.Peca(p3) == null)
                     {
                         mat[Posicao.Linha, Posicao.Coluna - 2] = true;

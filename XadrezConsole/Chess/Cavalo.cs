@@ -2,7 +2,7 @@
 
 namespace XadrezConsole.Chess
 {
-    class Cavalo(Tabuleiro tabuleiro, Cor cor) : Peca(tabuleiro, cor)
+    internal class Cavalo(Tabuleiro tabuleiro, Cor cor) : Peca(tabuleiro, cor)
     {
         private bool PodeMover(Posicao pos)
         {
@@ -13,7 +13,7 @@ namespace XadrezConsole.Chess
         public override bool[,] MovimentosPossiveis()
         {
             bool[,] mat = new bool[Tabuleiro.Linhas, Tabuleiro.Colunas];
-            Posicao pos = new Posicao(0, 0);
+            Posicao pos = new(0, 0);
 
             pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna - 2);
             if (Tabuleiro.PosicaoValida(pos) && PodeMover(pos))

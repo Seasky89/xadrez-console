@@ -2,9 +2,9 @@
 
 namespace XadrezConsole.Chess
 {
-    class Peao(Tabuleiro tabuleiro, Cor cor, PartidaDeXadrez partida) : Peca(tabuleiro, cor)
+    internal class Peao(Tabuleiro tabuleiro, Cor cor, PartidaDeXadrez partida) : Peca(tabuleiro, cor)
     {
-        private PartidaDeXadrez _partida = partida;
+        private readonly PartidaDeXadrez _partida = partida;
 
         private bool ExisteInimigo(Posicao pos)
         {
@@ -20,7 +20,7 @@ namespace XadrezConsole.Chess
         public override bool[,] MovimentosPossiveis()
         {
             bool[,] mat = new bool[Tabuleiro.Linhas, Tabuleiro.Colunas];
-            Posicao pos = new Posicao(0, 0);
+            Posicao pos = new(0, 0);
 
             if (Cor == Cor.Branca)
             {
@@ -48,12 +48,12 @@ namespace XadrezConsole.Chess
                 // #JogadaEspecial en passant
                 if (Posicao.Linha == 3)
                 {
-                    Posicao esquerda = new Posicao(Posicao.Linha, Posicao.Coluna - 1);
+                    Posicao esquerda = new(Posicao.Linha, Posicao.Coluna - 1);
                     if (Tabuleiro.PosicaoValida(esquerda) && ExisteInimigo(esquerda) && Tabuleiro.Peca(esquerda) == _partida.VulneravelEnPassant)
                     {
                         mat[esquerda.Linha - 1, esquerda.Coluna] = true;
                     }
-                    Posicao direita = new Posicao(Posicao.Linha, Posicao.Coluna + 1);
+                    Posicao direita = new(Posicao.Linha, Posicao.Coluna + 1);
                     if (Tabuleiro.PosicaoValida(direita) && ExisteInimigo(direita) && Tabuleiro.Peca(direita) == _partida.VulneravelEnPassant)
                     {
                         mat[direita.Linha - 1, direita.Coluna] = true;
@@ -86,12 +86,12 @@ namespace XadrezConsole.Chess
                 // #JogadaEspecial en passant
                 if (Posicao.Linha == 4)
                 {
-                    Posicao esquerda = new Posicao(Posicao.Linha, Posicao.Coluna - 1);
+                    Posicao esquerda = new(Posicao.Linha, Posicao.Coluna - 1);
                     if (Tabuleiro.PosicaoValida(esquerda) && ExisteInimigo(esquerda) && Tabuleiro.Peca(esquerda) == _partida.VulneravelEnPassant)
                     {
                         mat[esquerda.Linha + 1, esquerda.Coluna] = true;
                     }
-                    Posicao direita = new Posicao(Posicao.Linha, Posicao.Coluna + 1);
+                    Posicao direita = new(Posicao.Linha, Posicao.Coluna + 1);
                     if (Tabuleiro.PosicaoValida(direita) && ExisteInimigo(direita) && Tabuleiro.Peca(direita) == _partida.VulneravelEnPassant)
                     {
                         mat[direita.Linha + 1, direita.Coluna] = true;

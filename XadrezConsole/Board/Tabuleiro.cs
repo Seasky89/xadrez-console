@@ -2,18 +2,11 @@
 
 namespace XadrezConsole.Board
 {
-    class Tabuleiro
+    internal class Tabuleiro(int linhas, int colunas)
     {
-        private Peca[,] _pecas;
-        public int Linhas { get; set; }
-        public int Colunas { get; set; }
-        
-        public Tabuleiro(int linhas, int colunas)
-        {
-            Linhas = linhas;
-            Colunas = colunas;
-            _pecas = new Peca[linhas, colunas];
-        }
+        private Peca[,] _pecas = new Peca[linhas, colunas];
+        public int Linhas { get; set; } = linhas;
+        public int Colunas { get; set; } = colunas;
 
         public Peca Peca(int linha, int coluna)
         {

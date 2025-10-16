@@ -10,7 +10,7 @@ namespace XadrezConsole
         {
             try
             {
-                PartidaDeXadrez partida = new PartidaDeXadrez();
+                PartidaDeXadrez partida = new();
 
                 while (!partida.Terminada)
                 {

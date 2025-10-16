@@ -1,7 +1,7 @@
 ﻿namespace XadrezConsole.Board.Exceptions
 {
-    class TabuleiroException : Exception
+    internal class TabuleiroException(string msg) : Exception(msg)
     {
-        public TabuleiroException(string msg) : base(msg) { }
+
     }
 }

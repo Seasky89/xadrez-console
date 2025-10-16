@@ -3,7 +3,7 @@ using XadrezConsole.Board.Exceptions;
 
 namespace XadrezConsole.Chess
 {
-    class PartidaDeXadrez
+    internal class PartidaDeXadrez
     {
         private HashSet<Peca> _pecas;
         private HashSet<Peca> _capturadas;
@@ -15,7 +15,6 @@ namespace XadrezConsole.Chess
         public bool Xeque { get; private set; }
         public Peca VulneravelEnPassant { get; private set; }
 
-
         public PartidaDeXadrez()
         {
             Tabuleiro = new Tabuleiro(8, 8);
@@ -24,8 +23,8 @@ namespace XadrezConsole.Chess
             Terminada = false;
             Xeque = false;
             VulneravelEnPassant = null;
-            _pecas = new HashSet<Peca>();
-            _capturadas = new HashSet<Peca>();
+            _pecas = [];
+            _capturadas = [];
 
             ColocarPecas();
         }
@@ -44,8 +43,8 @@ namespace XadrezConsole.Chess
             // #JogadaEspecial roque pequeno
             if (p is Rei && destino.Coluna == origem.Coluna + 2)
             {
-                Posicao origemT = new Posicao(origem.Linha, origem.Coluna + 3);
-                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna + 1);
+                Posicao origemT = new(origem.Linha, origem.Coluna + 3);
+                Posicao destinoT = new(origem.Linha, origem.Coluna + 1);
                 Peca t = Tabuleiro.RetirarPeca(origemT);
                 t.IncrementarQteMovimentos();
                 Tabuleiro.ColocarPeca(t, destinoT);
@@ -53,8 +52,8 @@ namespace XadrezConsole.Chess
             // #JogadaEspecial roque grande
             if (p is Rei && destino.Coluna == origem.Coluna - 2)
             {
-                Posicao origemT = new Posicao(origem.Linha, origem.Coluna - 4);
-                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna - 1);
+                Posicao origemT = new(origem.Linha, origem.Coluna - 4);
+                Posicao destinoT = new(origem.Linha, origem.Coluna - 1);
                 Peca t = Tabuleiro.RetirarPeca(origemT);
                 t.IncrementarQteMovimentos();
                 Tabuleiro.ColocarPeca(t, destinoT);
@@ -96,8 +95,8 @@ namespace XadrezConsole.Chess
             // #JogadaEspecial roque pequeno
             if (p is Rei && destino.Coluna == origem.Coluna + 2)
             {
-                Posicao origemT = new Posicao(origem.Linha, origem.Coluna + 3);
-                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna + 1);
+                Posicao origemT = new(origem.Linha, origem.Coluna + 3);
+                Posicao destinoT = new(origem.Linha, origem.Coluna + 1);
                 Peca t = Tabuleiro.RetirarPeca(destinoT);
                 t.DecrementarQteMovimentos();
                 Tabuleiro.ColocarPeca(t, origemT);
@@ -105,8 +104,8 @@ namespace XadrezConsole.Chess
             // #JogadaEspecial roque grande
             if (p is Rei && destino.Coluna == origem.Coluna - 2)
             {
-                Posicao origemT = new Posicao(origem.Linha, origem.Coluna - 4);
-                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna - 1);
+                Posicao origemT = new(origem.Linha, origem.Coluna - 4);
+                Posicao destinoT = new(origem.Linha, origem.Coluna - 1);
                 Peca t = Tabuleiro.RetirarPeca(destinoT);
                 t.DecrementarQteMovimentos();
                 Tabuleiro.ColocarPeca(t, origemT);
@@ -223,11 +222,7 @@ namespace XadrezConsole.Chess
 
         public bool EstaEmXeque(Cor cor)
         {
-            Peca r = Rei(cor);
-            if (r == null)
-            {
-                throw new TabuleiroException("Não tem rei da cor " + cor + " no tabuleiro!");
-            }
+            Peca r = Rei(cor) ?? throw new TabuleiroException("Não tem rei da cor " + cor + " no tabuleiro!");
             foreach (Peca peca in PecasEmJogo(Adversaria(cor)))
             {
                 bool[,] mat = peca.MovimentosPossiveis();
@@ -255,7 +250,7 @@ namespace XadrezConsole.Chess
                         if (mat[i, j])
                         {
                             Posicao origem = peca.Posicao;
-                            Posicao destino = new Posicao(i, j);
+                            Posicao destino = new(i, j);
                             Peca pecaCapturada = ExecutaMovimento(origem, destino);
                             bool testeXeque = EstaEmXeque(cor);
                             DesfazMovimento(origem, destino, pecaCapturada);
@@ -278,7 +273,7 @@ namespace XadrezConsole.Chess
 
         public HashSet<Peca> PecasCapturadas(Cor cor)
         {
-            HashSet<Peca> aux = new HashSet<Peca>();
+            HashSet<Peca> aux = new();
             foreach (Peca p in _capturadas)
             {
                 if (p.Cor == cor)
@@ -291,7 +286,7 @@ namespace XadrezConsole.Chess
 
         public HashSet<Peca> PecasEmJogo(Cor cor)
         {
-            HashSet<Peca> aux = new HashSet<Peca>();
+            HashSet<Peca> aux = new();
             foreach (Peca p in _pecas)
             {
                 if (p.Cor == cor)
@@ -315,7 +310,7 @@ namespace XadrezConsole.Chess
             return null;
         }
 
-        private Cor Adversaria(Cor cor)
+        private static Cor Adversaria(Cor cor)
         {
             if (cor == Cor.Branca)
             {

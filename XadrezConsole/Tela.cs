@@ -1,16 +1,20 @@
-﻿using XadrezConsole.Board;
+﻿using System.Text.RegularExpressions;
+using XadrezConsole.Board;
+using XadrezConsole.Board.Exceptions;
 using XadrezConsole.Chess;
 
 namespace XadrezConsole
 {
-    class Tela
+    internal partial class Tela
     {
         public static void ImprimirPartida(PartidaDeXadrez partida)
         {
             ImprimirTabuleiro(partida.Tabuleiro);
             Console.WriteLine();
+
             ImprimirPecasCapturadas(partida);
             Console.WriteLine();
+
             Console.WriteLine("Turno: " + partida.Turno);
             if (!partida.Terminada)
             {
@@ -25,7 +29,6 @@ namespace XadrezConsole
                 Console.WriteLine("XEQUEMATE!");
                 Console.WriteLine("Vencedor: " + partida.JogadorAtual);
             }
-
         }
 
         public static void ImprimirPecasCapturadas(PartidaDeXadrez partida)
@@ -96,6 +99,11 @@ namespace XadrezConsole
         public static PosicaoXadrez LerPosicaoXadrez()
         {
             string s = Console.ReadLine();
+            if (!RegexPosicaoValida().IsMatch(s))
+            {
+                throw new TabuleiroException("Posição inválida");
+            }
+
             char coluna = s[0];
             int linha = int.Parse(s[1] + "");
 
@@ -125,5 +133,8 @@ namespace XadrezConsole
                 Console.Write(" ");
             }
         }
+
+        [GeneratedRegex("^[a-h][1-8]$")]
+        private static partial Regex RegexPosicaoValida();
     }
 }
